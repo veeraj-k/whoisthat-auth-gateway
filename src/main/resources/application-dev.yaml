@@ -11,10 +11,3 @@ spring:
       hibernate:
         format_sql: true
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-  cloud:
-    gateway:
-      routes:
-        - id: family-service
-          uri: http://localhost:8080
-          predicates:
-            - Path=/api/v1/core/**

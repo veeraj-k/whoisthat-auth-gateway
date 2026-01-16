@@ -11,10 +11,25 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-//@RequestMapping("/auth")
 @RequiredArgsConstructor
 public class AuthController {
     private final UserRepo userRepo;
+
+    @PostMapping("/auth/register")
+    public String register(@RequestBody LoginRequest request) {
+        
+        if (userRepo.findByUsername(request.username).isPresent()) {
+            throw new RuntimeException("Username already exists");
+        }
+
+        User user = new User();
+        user.setUsername(request.username);
+        user.setPasswordHash(PasswordUtil.hash(request.password));
+        
+        user = userRepo.save(user);
+        
+        return JwtUtil.generateToken(user.getId(), user.getUsername());
+    }
 
     @PostMapping("/auth/login")
     public String login(@RequestBody LoginRequest request) {

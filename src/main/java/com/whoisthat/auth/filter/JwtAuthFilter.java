@@ -24,12 +24,13 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         String path = request.getRequestURI();
 
-        // Allow public endpoints
+        // Allow public endpoints and gateway routes (handled by GatewayFilter)
         if (
                 path.startsWith("/auth") ||
                         path.equals("/public") ||
                         path.startsWith("/v3/api-docs") ||
-                        path.startsWith("/swagger-ui")
+                        path.startsWith("/swagger-ui") ||
+                        path.startsWith("/api/v1/core/")
         ) {
             filterChain.doFilter(request, response);
             return;
